@@ -1,0 +1,347 @@
+{
+  "tiles": [
+    {
+      "id": "1m",
+      "type": "m",
+      "number": 1,
+      "awsService": {
+        "id": "ec2",
+        "displayName": "Amazon EC2",
+        "iconPath": "assets/icons/ec2.svg"
+      }
+    },
+    {
+      "id": "2m",
+      "type": "m",
+      "number": 2,
+      "awsService": {
+        "id": "s3",
+        "displayName": "Amazon S3",
+        "iconPath": "assets/icons/s3.svg"
+      }
+    },
+    {
+      "id": "3m",
+      "type": "m",
+      "number": 3,
+      "awsService": {
+        "id": "lambda",
+        "displayName": "AWS Lambda",
+        "iconPath": "assets/icons/lambda.svg"
+      }
+    },
+    {
+      "id": "4m",
+      "type": "m",
+      "number": 4,
+      "awsService": {
+        "id": "dynamodb",
+        "displayName": "Amazon DynamoDB",
+        "iconPath": "assets/icons/dynamodb.svg"
+      }
+    },
+    {
+      "id": "5m",
+      "type": "m",
+      "number": 5,
+      "awsService": {
+        "id": "rds",
+        "displayName": "Amazon RDS",
+        "iconPath": "assets/icons/rds.svg"
+      }
+    },
+    {
+      "id": "6m",
+      "type": "m",
+      "number": 6,
+      "awsService": {
+        "id": "cloudfront",
+        "displayName": "Amazon CloudFront",
+        "iconPath": "assets/icons/cloudfront.svg"
+      }
+    },
+    {
+      "id": "7m",
+      "type": "m",
+      "number": 7,
+      "awsService": {
+        "id": "route53",
+        "displayName": "Amazon Route 53",
+        "iconPath": "assets/icons/route53.svg"
+      }
+    },
+    {
+      "id": "8m",
+      "type": "m",
+      "number": 8,
+      "awsService": {
+        "id": "iam",
+        "displayName": "AWS IAM",
+        "iconPath": "assets/icons/iam.svg"
+      }
+    },
+    {
+      "id": "9m",
+      "type": "m",
+      "number": 9,
+      "awsService": {
+        "id": "vpc",
+        "displayName": "Amazon VPC",
+        "iconPath": "assets/icons/vpc.svg"
+      }
+    },
+    {
+      "id": "1p",
+      "type": "p",
+      "number": 1,
+      "awsService": {
+        "id": "ecs",
+        "displayName": "Amazon ECS",
+        "iconPath": "assets/icons/ecs.svg"
+      }
+    },
+    {
+      "id": "2p",
+      "type": "p",
+      "number": 2,
+      "awsService": {
+        "id": "eks",
+        "displayName": "Amazon EKS",
+        "iconPath": "assets/icons/eks.svg"
+      }
+    },
+    {
+      "id": "3p",
+      "type": "p",
+      "number": 3,
+      "awsService": {
+        "id": "fargate",
+        "displayName": "AWS Fargate",
+        "iconPath": "assets/icons/fargate.svg"
+      }
+    },
+    {
+      "id": "4p",
+      "type": "p",
+      "number": 4,
+      "awsService": {
+        "id": "api-gateway",
+        "displayName": "Amazon API Gateway",
+        "iconPath": "assets/icons/api-gateway.svg"
+      }
+    },
+    {
+      "id": "5p",
+      "type": "p",
+      "number": 5,
+      "awsService": {
+        "id": "sns",
+        "displayName": "Amazon SNS",
+        "iconPath": "assets/icons/sns.svg"
+      }
+    },
+    {
+      "id": "6p",
+      "type": "p",
+      "number": 6,
+      "awsService": {
+        "id": "sqs",
+        "displayName": "Amazon SQS",
+        "iconPath": "assets/icons/sqs.svg"
+      }
+    },
+    {
+      "id": "7p",
+      "type": "p",
+      "number": 7,
+      "awsService": {
+        "id": "kinesis",
+        "displayName": "Amazon Kinesis",
+        "iconPath": "assets/icons/kinesis.svg"
+      }
+    },
+    {
+      "id": "8p",
+      "type": "p",
+      "number": 8,
+      "awsService": {
+        "id": "redshift",
+        "displayName": "Amazon Redshift",
+        "iconPath": "assets/icons/redshift.svg"
+      }
+    },
+    {
+      "id": "9p",
+      "type": "p",
+      "number": 9,
+      "awsService": {
+        "id": "elasticache",
+        "displayName": "Amazon ElastiCache",
+        "iconPath": "assets/icons/elasticache.svg"
+      }
+    },
+    {
+      "id": "1s",
+      "type": "s",
+      "number": 1,
+      "awsService": {
+        "id": "cloudwatch",
+        "displayName": "Amazon CloudWatch",
+        "iconPath": "assets/icons/cloudwatch.svg"
+      }
+    },
+    {
+      "id": "2s",
+      "type": "s",
+      "number": 2,
+      "awsService": {
+        "id": "cloudtrail",
+        "displayName": "AWS CloudTrail",
+        "iconPath": "assets/icons/cloudtrail.svg"
+      }
+    },
+    {
+      "id": "3s",
+      "type": "s",
+      "number": 3,
+      "awsService": {
+        "id": "s3",
+        "displayName": "Amazon S3",
+        "iconPath": "assets/icons/Arch_Amazon-Simple-Storage-Service_64.svg"
+      }
+    },
+    {
+      "id": "4s",
+      "type": "s",
+      "number": 4,
+      "awsService": {
+        "id": "codebuild",
+        "displayName": "AWS CodeBuild",
+        "iconPath": "assets/icons/codebuild.svg"
+      }
+    },
+    {
+      "id": "5s",
+      "type": "s",
+      "number": 5,
+      "awsService": {
+        "id": "codedeploy",
+        "displayName": "AWS CodeDeploy",
+        "iconPath": "assets/icons/codedeploy.svg"
+      }
+    },
+    {
+      "id": "6s",
+      "type": "s",
+      "number": 6,
+      "awsService": {
+        "id": "cognito",
+        "displayName": "Amazon Cognito",
+        "iconPath": "assets/icons/cognito.svg"
+      }
+    },
+    {
+      "id": "7s",
+      "type": "s",
+      "number": 7,
+      "awsService": {
+        "id": "step-functions",
+        "displayName": "AWS Step Functions",
+        "iconPath": "assets/icons/step-functions.svg"
+      }
+    },
+    {
+      "id": "8s",
+      "type": "s",
+      "number": 8,
+      "awsService": {
+        "id": "eventbridge",
+        "displayName": "Amazon EventBridge",
+        "iconPath": "assets/icons/eventbridge.svg"
+      }
+    },
+    {
+      "id": "9s",
+      "type": "s",
+      "number": 9,
+      "awsService": {
+        "id": "secrets-manager",
+        "displayName": "AWS Secrets Manager",
+        "iconPath": "assets/icons/secrets-manager.svg"
+      }
+    },
+    {
+      "id": "1z",
+      "type": "z",
+      "number": 1,
+      "awsService": {
+        "id": "kms",
+        "displayName": "AWS KMS",
+        "iconPath": "assets/icons/kms.svg"
+      }
+    },
+    {
+      "id": "2z",
+      "type": "z",
+      "number": 2,
+      "awsService": {
+        "id": "waf",
+        "displayName": "AWS WAF",
+        "iconPath": "assets/icons/waf.svg"
+      }
+    },
+    {
+      "id": "3z",
+      "type": "z",
+      "number": 3,
+      "awsService": {
+        "id": "shield",
+        "displayName": "AWS Shield",
+        "iconPath": "assets/icons/shield.svg"
+      }
+    },
+    {
+      "id": "4z",
+      "type": "z",
+      "number": 4,
+      "awsService": {
+        "id": "athena",
+        "displayName": "Amazon Athena",
+        "iconPath": "assets/icons/athena.svg"
+      }
+    },
+    {
+      "id": "5z",
+      "type": "z",
+      "number": 5,
+      "awsService": {
+        "id": "glue",
+        "displayName": "AWS Glue",
+        "iconPath": "assets/icons/glue.svg"
+      }
+    },
+    {
+      "id": "6z",
+      "type": "z",
+      "number": 6,
+      "awsService": {
+        "id": "emr",
+        "displayName": "Amazon EMR",
+        "iconPath": "assets/icons/emr.svg"
+      }
+    },
+    {
+      "id": "7z",
+      "type": "z",
+      "number": 7,
+      "awsService": {
+        "id": "sagemaker",
+        "displayName": "Amazon SageMaker",
+        "iconPath": "assets/icons/sagemaker.svg"
+      }
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0"
+  }
+}
