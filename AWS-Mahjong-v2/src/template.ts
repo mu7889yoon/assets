@@ -41,26 +41,28 @@ export const VIEWBOX_DIMENSIONS = {
 export const LAYOUT_SPECS = {
   /** 牌種類エリア */
   tileType: {
+    /** X座標（px） */
+    x: 64,
     /** Y座標（px） */
-    y: 14,
+    y: 12,
     /** フォントサイズ（px） */
     fontSize: 8,
   },
   /** アイコンエリア */
   icon: {
     /** X座標（px） */
-    x: 14,
+    x: 4,
     /** Y座標（px） */
-    y: 24,
+    y: 18,
     /** 幅（px） */
-    width: 40,
+    width: 60,
     /** 高さ（px） */
-    height: 40,
+    height: 60,
   },
   /** サービス名エリア */
   serviceName: {
     /** Y座標（px） */
-    y: 80,
+    y: 88,
     /** フォントサイズ（px） */
     fontSize: 6,
   },
@@ -86,64 +88,42 @@ export const PLACEHOLDERS = {
  * ベース牌SVGテンプレート
  * 
  * 17mm × 24mm のSVGテンプレートで、以下の要素を含みます：
- * - 角丸・影付きの背景
- * - 牌種類表示エリア（上部 8px）
- * - AWSアイコン表示エリア（中央 40x40px）
+ * - 透明背景
+ * - 牌種類表示エリア（右上 8px）
+ * - AWSアイコン表示エリア（中央 60x60px）
  * - サービス名表示エリア（下部 12px）
  * 
  * Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6
  */
 export const BASE_TILE_TEMPLATE = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="17mm" height="24mm" viewBox="0 0 68 96">
-  <defs>
-    <!-- 影効果のフィルター定義 -->
-    <filter id="tile-shadow" x="-10%" y="-10%" width="120%" height="120%">
-      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.3"/>
-    </filter>
-  </defs>
-  
-  <!-- 牌の背景（角丸・影付き） -->
-  <rect 
-    id="tile-background" 
-    x="2" 
-    y="2" 
-    width="64" 
-    height="92" 
-    rx="4" 
-    ry="4" 
-    fill="#FFFEF5" 
-    stroke="#D4D0C8" 
-    stroke-width="1"
-    filter="url(#tile-shadow)"
-  />
-  
-  <!-- 牌種類表示エリア（上部） -->
+  <!-- 牌種類表示エリア（右上） -->
   <text 
     id="tile-type-placeholder" 
-    x="34" 
-    y="14" 
+    x="64" 
+    y="12" 
     font-family="sans-serif" 
     font-size="8" 
-    text-anchor="middle" 
+    text-anchor="end" 
     fill="#666666"
   >{{TILE_TYPE}}</text>
   
   <!-- AWSアイコン表示エリア（中央） -->
-  <g id="icon-placeholder" transform="translate(14, 24)">
-    <!-- アイコンは40x40pxの正方形エリアに配置 -->
+  <g id="icon-placeholder" transform="translate(4, 18)">
+    <!-- アイコンは60x60pxの正方形エリアに配置 -->
     <rect 
       x="0" 
       y="0" 
-      width="40" 
-      height="40" 
+      width="60" 
+      height="60" 
       fill="none" 
       stroke="#CCCCCC" 
       stroke-width="0.5" 
       stroke-dasharray="2,2"
     />
     <text 
-      x="20" 
-      y="24" 
+      x="30" 
+      y="34" 
       font-family="sans-serif" 
       font-size="6" 
       text-anchor="middle" 
@@ -155,7 +135,7 @@ export const BASE_TILE_TEMPLATE = `<?xml version="1.0" encoding="UTF-8"?>
   <text 
     id="service-name-placeholder" 
     x="34" 
-    y="80" 
+    y="88" 
     font-family="sans-serif" 
     font-size="6" 
     text-anchor="middle" 
@@ -197,7 +177,7 @@ export function replaceServiceName(template: string, serviceName: string): strin
 export function replaceIcon(template: string, iconContent: string): string {
   // アイコンプレースホルダーグループ全体を置換
   const iconPlaceholderRegex = /<g id="icon-placeholder"[^>]*>[\s\S]*?<\/g>/;
-  const newIconGroup = `<g id="icon-placeholder" transform="translate(14, 24)">${iconContent}</g>`;
+  const newIconGroup = `<g id="icon-placeholder" transform="translate(4, 18)">${iconContent}</g>`;
   return template.replace(iconPlaceholderRegex, newIconGroup);
 }
 
@@ -274,21 +254,6 @@ export function validateTemplate(template: string): {
   }
   if (!template.includes('id="service-name-placeholder"')) {
     errors.push('サービス名プレースホルダー（service-name-placeholder）が見つかりません');
-  }
-
-  // 背景要素の確認
-  if (!template.includes('id="tile-background"')) {
-    errors.push('背景要素（tile-background）が見つかりません');
-  }
-
-  // 角丸の確認
-  if (!template.includes('rx=') || !template.includes('ry=')) {
-    errors.push('角丸（rx, ry）が設定されていません');
-  }
-
-  // 影効果の確認
-  if (!template.includes('filter=') || !template.includes('feDropShadow')) {
-    errors.push('影効果（filter, feDropShadow）が設定されていません');
   }
 
   return {

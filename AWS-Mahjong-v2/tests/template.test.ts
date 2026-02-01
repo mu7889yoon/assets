@@ -55,11 +55,14 @@ describe('ベース牌テンプレート', () => {
     });
 
     it('牌種類エリアのレイアウトが正しいこと', () => {
-      // Y座標が14px（上部8px + フォントサイズ調整）
-      expect(BASE_TILE_TEMPLATE).toContain('y="14"');
+      // Y座標が12px（右上配置）
+      expect(BASE_TILE_TEMPLATE).toContain('y="12"');
+      // X座標が64px（右端）
+      expect(BASE_TILE_TEMPLATE).toContain('x="64"');
       // フォントサイズが8px
       expect(BASE_TILE_TEMPLATE).toContain('font-size="8"');
-      expect(LAYOUT_SPECS.tileType.y).toBe(14);
+      expect(LAYOUT_SPECS.tileType.x).toBe(64);
+      expect(LAYOUT_SPECS.tileType.y).toBe(12);
       expect(LAYOUT_SPECS.tileType.fontSize).toBe(8);
     });
   });
@@ -69,18 +72,18 @@ describe('ベース牌テンプレート', () => {
       expect(BASE_TILE_TEMPLATE).toContain('id="icon-placeholder"');
     });
 
-    it('アイコンエリアが40x40pxであること', () => {
-      expect(BASE_TILE_TEMPLATE).toContain('width="40"');
-      expect(BASE_TILE_TEMPLATE).toContain('height="40"');
-      expect(LAYOUT_SPECS.icon.width).toBe(40);
-      expect(LAYOUT_SPECS.icon.height).toBe(40);
+    it('アイコンエリアが60x60pxであること', () => {
+      expect(BASE_TILE_TEMPLATE).toContain('width="60"');
+      expect(BASE_TILE_TEMPLATE).toContain('height="60"');
+      expect(LAYOUT_SPECS.icon.width).toBe(60);
+      expect(LAYOUT_SPECS.icon.height).toBe(60);
     });
 
     it('アイコンエリアが中央に配置されていること', () => {
-      // transform="translate(14, 24)" で中央配置
-      expect(BASE_TILE_TEMPLATE).toContain('transform="translate(14, 24)"');
-      expect(LAYOUT_SPECS.icon.x).toBe(14);
-      expect(LAYOUT_SPECS.icon.y).toBe(24);
+      // transform="translate(4, 18)" で中央配置
+      expect(BASE_TILE_TEMPLATE).toContain('transform="translate(4, 18)"');
+      expect(LAYOUT_SPECS.icon.x).toBe(4);
+      expect(LAYOUT_SPECS.icon.y).toBe(18);
     });
   });
 
@@ -91,10 +94,10 @@ describe('ベース牌テンプレート', () => {
     });
 
     it('サービス名エリアのレイアウトが正しいこと', () => {
-      // Y座標が80px（下部12px領域）
-      expect(BASE_TILE_TEMPLATE).toContain('y="80"');
+      // Y座標が88px（下部領域）
+      expect(BASE_TILE_TEMPLATE).toContain('y="88"');
       // フォントサイズが6px
-      expect(LAYOUT_SPECS.serviceName.y).toBe(80);
+      expect(LAYOUT_SPECS.serviceName.y).toBe(88);
       expect(LAYOUT_SPECS.serviceName.fontSize).toBe(6);
     });
   });
@@ -127,23 +130,14 @@ describe('ベース牌テンプレート', () => {
     });
   });
 
-  describe('角丸・影効果 (Requirements 1.6)', () => {
-    it('背景要素が存在すること', () => {
-      expect(BASE_TILE_TEMPLATE).toContain('id="tile-background"');
+  describe('透明背景 (Requirements 1.6)', () => {
+    it('背景要素が存在しないこと（透明背景）', () => {
+      expect(BASE_TILE_TEMPLATE).not.toContain('id="tile-background"');
     });
 
-    it('角丸が設定されていること', () => {
-      expect(BASE_TILE_TEMPLATE).toContain('rx="4"');
-      expect(BASE_TILE_TEMPLATE).toContain('ry="4"');
-    });
-
-    it('影効果フィルターが定義されていること', () => {
-      expect(BASE_TILE_TEMPLATE).toContain('id="tile-shadow"');
-      expect(BASE_TILE_TEMPLATE).toContain('feDropShadow');
-    });
-
-    it('背景に影効果が適用されていること', () => {
-      expect(BASE_TILE_TEMPLATE).toContain('filter="url(#tile-shadow)"');
+    it('影効果フィルターが存在しないこと', () => {
+      expect(BASE_TILE_TEMPLATE).not.toContain('id="tile-shadow"');
+      expect(BASE_TILE_TEMPLATE).not.toContain('feDropShadow');
     });
   });
 });
@@ -172,7 +166,7 @@ describe('ヘルパー関数', () => {
 
   describe('replaceIcon', () => {
     it('アイコンプレースホルダーを置換できること', () => {
-      const iconContent = '<rect width="40" height="40" fill="orange"/>';
+      const iconContent = '<rect width="60" height="60" fill="orange"/>';
       const result = replaceIcon(BASE_TILE_TEMPLATE, iconContent);
       expect(result).toContain(iconContent);
       expect(result).toContain('id="icon-placeholder"');

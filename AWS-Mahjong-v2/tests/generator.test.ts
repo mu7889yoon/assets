@@ -248,23 +248,23 @@ describe('SVGジェネレーター', () => {
     });
 
     it('空のコンテンツの場合は空文字列を返す', () => {
-      expect(scaleIconToFit('', 40, 40)).toBe('');
-      expect(scaleIconToFit('   ', 40, 40)).toBe('');
+      expect(scaleIconToFit('', 60, 60)).toBe('');
+      expect(scaleIconToFit('   ', 60, 60)).toBe('');
     });
 
-    it('デフォルトサイズ（40x40）を使用する', () => {
+    it('デフォルトサイズ（60x60）を使用する', () => {
       const result = scaleIconToFit(SAMPLE_ICON_SVG);
       expect(result).toContain('<g transform=');
-      expect(DEFAULT_ICON_AREA.width).toBe(40);
-      expect(DEFAULT_ICON_AREA.height).toBe(40);
+      expect(DEFAULT_ICON_AREA.width).toBe(60);
+      expect(DEFAULT_ICON_AREA.height).toBe(60);
     });
 
     it('中央配置のためのオフセットを計算する', () => {
-      // 100x50のアイコンを40x40にフィット
-      // scale = 0.4, scaledWidth = 40, scaledHeight = 20
-      // offsetX = 0, offsetY = 10
-      const result = scaleIconToFit(VIEWBOX_ONLY_ICON, 40, 40);
-      expect(result).toContain('translate(0.00, 10.00)');
+      // 100x50のアイコンを60x60にフィット
+      // scale = 0.6, scaledWidth = 60, scaledHeight = 30
+      // offsetX = 0, offsetY = 15
+      const result = scaleIconToFit(VIEWBOX_ONLY_ICON, 60, 60);
+      expect(result).toContain('translate(0.00, 15.00)');
     });
   });
 
@@ -2355,6 +2355,8 @@ describe('Property 7: SVGラウンドトリップ (SVG Round-trip)', () => {
      * 
      * このテストは、生成されたSVGのコンテンツ要素（牌種類ラベル、サービス名）が
      * ラウンドトリップ後も保持されることを検証します。
+     * 注意: XMLパーサーは連続スペースを正規化するため、サービス名の検証は
+     * 正規化後の値で行います。
      */
     fc.assert(
       fc.property(validTileEntryArb, (entry: TileEntry) => {
@@ -2366,7 +2368,11 @@ describe('Property 7: SVGラウンドトリップ (SVG Round-trip)', () => {
         expect(reserializedSvg).toContain(tileTypeLabel);
         
         // サービス名が保持されていることを検証（XMLエスケープ済み）
-        const escapedServiceName = entry.awsService.displayName
+        // XMLパーサーは連続スペースを正規化するため、正規化後の値で検証
+        const normalizedServiceName = entry.awsService.displayName
+          .replace(/\s+/g, ' ')
+          .trim();
+        const escapedServiceName = normalizedServiceName
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
