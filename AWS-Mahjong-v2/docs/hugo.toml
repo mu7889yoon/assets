@@ -1,0 +1,11 @@
+baseURL = 'https://mu7889yoon.github.io/assets/AWS-Mahjong-v2/docs/'
+languageCode = 'ja'
+title = 'AWS麻雀v2 ルールブック'
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[params]
+  description = 'AWS麻雀v2の牌一覧と役（ヤク）の説明サイトです。'

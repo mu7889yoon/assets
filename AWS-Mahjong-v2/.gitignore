@@ -9,6 +9,10 @@ output/*.svg
 output/*.json
 !output/.gitkeep
 
+# Hugo build output
+docs/public/
+docs/.hugo_build.lock
+
 # IDE
 .vscode/
 .idea/

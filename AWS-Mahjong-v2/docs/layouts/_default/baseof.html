@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d2e;
+      --surface2: #242742;
+      --accent: #ff9900;
+      --accent2: #232f3e;
+      --text: #e8eaf0;
+      --text-muted: #8b8fa8;
+      --border: #2e3250;
+      --tile-bg: #fff8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      background: var(--accent2);
+      border-bottom: 3px solid var(--accent);
+      padding: 0 2rem;
+    }
+    header .inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    header .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--accent);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    header .logo span { font-size: 1.8rem; }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent); }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: var(--accent); }
+    h2 { font-size: 1.5rem; margin: 2rem 0 1rem; color: var(--text); border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
+    h3 { font-size: 1.2rem; margin: 1.5rem 0 0.5rem; color: var(--accent); }
+    p { line-height: 1.8; margin-bottom: 1rem; color: var(--text-muted); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 4rem;
+    }
+    /* merjong tile styles */
+    pre.merjong, div.merjong {
+      display: inline-block;
+      background: var(--tile-bg);
+      border-radius: 8px;
+      padding: 8px;
+      margin: 4px;
+      vertical-align: middle;
+    }
+    .tile-row {
+      display: flex;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin: 0.5rem 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .yaku-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: start;
+    }
+    .yaku-card .yaku-info h3 { margin-top: 0; }
+    .yaku-card .yaku-han {
+      background: var(--accent);
+      color: #000;
+      font-weight: bold;
+      font-size: 1.2rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .yaku-card .yaku-han small { display: block; font-size: 0.7rem; }
+    .tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .tile-entry {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .tile-entry .tile-id {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--accent);
+      min-width: 2rem;
+    }
+    .tile-entry .tile-name { font-size: 0.85rem; color: var(--text-muted); }
+    .tile-entry .tile-service { font-size: 0.9rem; }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      margin-right: 0.3rem;
+    }
+    .badge-m { background: #e8a000; color: #000; }
+    .badge-p { background: #0078d4; color: #fff; }
+    .badge-s { background: #107c10; color: #fff; }
+    .badge-z { background: #8e44ad; color: #fff; }
+  </style>
+  <script type="module">
+    import merjong from "https://cdn.jsdelivr.net/npm/merjong/+esm";
+    window.__merjong = merjong;
+    document.addEventListener('DOMContentLoaded', () => {
+      merjong.renderAll();
+    });
+  </script>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <a href="{{ "/" | relURL }}" class="logo">
+        <span>🀄</span> AWS麻雀v2
+      </a>
+      <nav>
+        <a href="{{ "/" | relURL }}">ホーム</a>
+        <a href="{{ "/tiles/" | relURL }}">牌一覧</a>
+        <a href="{{ "/yaku/" | relURL }}">役一覧</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer>
+    <p>AWS麻雀v2 &copy; mu7889yoon | Tiles rendered by <a href="https://github.com/mu7889yoon/customizable-merjong" target="_blank">Merjong</a></p>
+  </footer>
+</body>
+</html>
